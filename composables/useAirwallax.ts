@@ -7,7 +7,7 @@ export const useAirwallax = (id: string) => {
   const config = useRuntimeConfig();
   let paymentForm: any;
 
-  console.log(config.airwallaxMode)
+  // console.log(config.airwallaxMode)
   const initAirwallax = async () => {
     try {
       const temp = localStorage.getItem("temp");
@@ -18,7 +18,7 @@ export const useAirwallax = (id: string) => {
       const { clientSecret, clientId, checkoutId } =
         await doCreateAirwallaxClient(client);
       const { billing } = await init({
-        env: (config.airwallaxMode as "demo" | "prod") || "demo",
+        env: "prod",
         enabledElements: ["billing"],
       });
       const checkout = await billing?.createCheckout({
