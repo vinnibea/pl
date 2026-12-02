@@ -1,9 +1,10 @@
 <script setup>
 import { format } from "date-fns";
+import { loanTerms } from "~/constants/constants";
 const sum = ref(100);
 const maxSum = 30000;
 const month = ref(3);
-const maxMonth = 24;
+const maxMonth = loanTerms.maxMonths;
 
 const inputSumPercentage = computed(() => (sum.value / maxSum) * 100);
 const inputMonthPercentage = computed(
@@ -74,7 +75,7 @@ const calculatedDate = computed(() =>
         class="min-w-full accent-yellow"
         :step="1"
         min="3"
-        max="24"
+        :max="loanTerms.maxMonths"
         v-model="month"
         @input="(e) => (month = e.target.value)"
         :style="{ backgroundSize: `${inputMonthPercentage}% 100%` }"
@@ -84,7 +85,9 @@ const calculatedDate = computed(() =>
         class="form-row flex gap-2 justify-between items-center px-4 py-0 max-[520px]:px-2"
       >
         <h2 class="text-xs font-semibold text-lightgrey">3 mies.</h2>
-        <span class="text-xs font-semibold text-lightgrey">24 mies.</span>
+        <span class="text-xs font-semibold text-lightgrey"
+          >{{ loanTerms.maxMonths }} mies.</span
+        >
       </div>
     </div>
 

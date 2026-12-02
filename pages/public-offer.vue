@@ -1,11 +1,16 @@
 <script setup>
-import { contacts } from "~/constants/constants";
+import { contacts, loanTerms } from "~/constants/constants";
 
 const public_offer = [
   {
     title: "Umowa użytkownika",
     content:
       `Niniejsza umowa reguluje stosunki między Licencjodawcą a Użytkownikiem w zakresie korzystania z funkcji Serwisu. Umowa stanowi umowę adhezyjną. Prosimy uważnie przeczytać treść umowy. Jeśli nie zgadzacie się z warunkami, ${contacts.company} zaleca powstrzymanie się od korzystania z serwisu.`,
+  },
+  {
+    title: "Warunki kredytowania",
+    content:
+      `Okres kredytowania wynosi od 61 dni do ${loanTerms.maxYears} lat (${loanTerms.maxMonths} miesięcy). Oprocentowanie wynosi od 5,9% do 180,9% rocznie.`,
   },
 
   {

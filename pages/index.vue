@@ -1,5 +1,5 @@
 <script setup>
-import { contacts } from "~/constants/constants";
+import { contacts, loanTerms } from "~/constants/constants";
 
 const cardContent = [
   {
@@ -20,7 +20,7 @@ const cardContent = [
   {
     title: "Warunki kredytowania",
     content:
-      "Oprocentowanie kredytu wynosi co najmniej 30% i nie więcej niż 365%. Okres kredytowania wynosi od 60 dni do maksymalnie 2 lat.",
+      `Oprocentowanie kredytu wynosi od 5,9% do 180,9% rocznie. Okres kredytowania wynosi od 61 dni do ${loanTerms.maxYears} lat.`,
   },
 ];
 

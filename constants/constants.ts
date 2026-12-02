@@ -12,3 +12,8 @@ export const contacts = {
   email: "experts@gotowkamax.pl",
   website: "https://gotowkamax.pl",
 };
+
+export const loanTerms = {
+  maxYears: 2,
+  maxMonths: 24,
+};

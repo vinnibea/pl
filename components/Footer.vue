@@ -1,7 +1,7 @@
 <script setup>
 import { required, email, helpers } from "@vuelidate/validators";
 import { useVuelidate } from "@vuelidate/core";
-import { contacts } from "~/constants/constants";
+import { contacts, loanTerms } from "~/constants/constants";
 
 const formData = reactive({
   email: "",
@@ -14,11 +14,11 @@ const paragraphs = [
   },
   {
     content:
-      "Podstawowe parametry: okres kredytowania od 61 dni do 5 lat, oprocentowanie od 5,9% do 180,9% rocznie, wiek kredytobiorcy od 18 lat.",
+      `Podstawowe parametry: okres kredytowania od 61 dni do ${loanTerms.maxYears} lat, oprocentowanie od 5,9% do 180,9% rocznie, wiek kredytobiorcy od 18 lat.`,
   },
   {
     content:
-      "Przykład obliczenia: Pożyczka w wysokości 300 000 zł na 36 miesięcy z oprocentowaniem 12,9% rocznie. Nadpłata wyniesie 63 375 zł, ostateczna kwota do zwrotu — 363 375 zł. Kredytodawca ma obowiązek przedstawić pełną informację o warunkach kredytu, sposobie wykorzystania i zwrotu pożyczki.",
+      `Przykład obliczenia: Pożyczka w wysokości 300 000 zł na ${loanTerms.maxMonths} miesięcy z oprocentowaniem 12,9% rocznie. Nadpłata wyniesie 63 375 zł, ostateczna kwota do zwrotu — 363 375 zł. Kredytodawca ma obowiązek przedstawić pełną informację o warunkach kredytu, sposobie wykorzystania i zwrotu pożyczki.`,
   },
   {
     content:
